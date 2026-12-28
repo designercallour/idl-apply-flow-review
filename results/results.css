@@ -1,0 +1,62 @@
+@font-face{font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
+@font-face{font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
+@font-face{font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
+@font-face{font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+svg{display:block;flex:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #c0e700;outline-offset:3px}
+html,body{height:100%;background:#020608}
+body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-font-smoothing:antialiased}
+
+/* ── Demo chrome: only for the review link, not part of the app ── */
+.demo{min-height:100%;display:flex;align-items:center;justify-content:center;gap:24px}
+.replay{height:44px;padding:0 20px;border:1px solid #28353d;color:#d5d7d9;font:400 16px/20px Carbon,monospace}
+.replay:hover{border-color:#5a6a74;color:#fff}
+
+/* ── Screen ── */
+.device{position:relative;width:375px;height:812px;display:flex;flex-direction:column;background:#07141c;overflow:hidden;zoom:var(--zoom,1)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 23px 0 35px;color:#fff;font:600 16px/21px -apple-system,"SF Pro Text",sans-serif}
+.device::before{content:"";position:absolute;inset:0 0 auto;height:260px;background:url(assets/header.webp) top/100% 100%}
+.device>*{position:relative}
+main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden auto;text-align:center}
+header{flex:none;height:48px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cta{flex:none;height:44px;margin:24px 20px 25px;background:#c0e700;color:#0c0f13;font:700 16px/18px Carbon,monospace;padding-top:4px}
+.cta:active{background:#aecf0c}
+h1{margin-top:32px;font:700 16px/20px Haas,sans-serif;color:#fff}
+h1+p{margin-top:2px}
+
+/* ── Trophy ── drawn by trophy.js on the canvas, over the stage ── */
+#trophy{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.stage{flex:1 0 219px;display:grid;place-items:center}
+.hit,.plain{grid-area:1/1;transform:translateY(-4px)}
+.hit{width:128px;height:172px;touch-action:pan-y;cursor:grab}
+.held .hit{cursor:grabbing}
+.plain{visibility:hidden}
+.no-gl .plain{visibility:visible}
+.no-gl #trophy,.no-gl .hit{display:none}
+
+/* ── Podium ── */
+.podium{flex:none;position:relative;width:335px;height:190px;margin:0 auto}
+.podium>*{position:absolute}
+.podium b{width:78px;bottom:0;padding-top:22px;font:700 28px/34px Carbon,monospace;color:rgba(255,255,255,.72);
+  background:radial-gradient(18px 4px at 50% 5px,rgba(5,15,20,.42),rgba(5,15,20,.36) 45%,transparent),linear-gradient(#547a92,#547a92) 0 0/100% 10px no-repeat,linear-gradient(#1e3a4a,#081418) 0 10px no-repeat;
+  clip-path:polygon(8px 0,70px 0,100% 10px,100% 100%,0 100%,0 10px)}
+.podium .first{color:#c0e700;background:radial-gradient(18px 4px at 50% 5px,rgba(5,15,20,.33),rgba(5,15,20,.28) 45%,transparent),linear-gradient(#c0e700,#c0e700) 0 0/100% 10px no-repeat,linear-gradient(#4a5c0e,#0c180e) 0 10px no-repeat}
+
+nav{display:flex;height:71px;margin-top:-1px;background:#07141c;border-top:2px solid #232a35;color:#90999f;font:700 14px/14px Carbon,monospace;letter-spacing:-.02em;text-align:center}
+nav span{flex:1;padding-top:42px;position:relative}
+nav svg{position:absolute;left:50%;top:22px;transform:translate(-50%,-50%)}
+nav .now{color:#c0e700}
+.browser{height:74px;display:flex;gap:10px;padding:13px 20px;color:#fff;font:500 17px/20px -apple-system,"SF Pro Text",sans-serif}
+.browser span{width:48px;height:48px;border-radius:24px;background:#111618;border:1px solid #272d30;display:grid;place-items:center}
+.browser .url{flex:1;width:auto;display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+
+/* ── A real phone: the screen fills it, the drawn status and browser bars go ── */
+@media (max-width:500px){
+  .demo{height:100dvh;min-height:0;flex-direction:column;gap:0}
+  .device{width:100%;height:auto;flex:1;min-height:0;zoom:1}
+  .status,.browser{display:none}
+  .replay{width:100%;height:calc(40px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:1px solid #15222a}
+}

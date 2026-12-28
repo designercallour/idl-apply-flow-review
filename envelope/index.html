@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061015">
+<meta name="robots" content="noindex">
+<title>Lineup invitation</title>
+<meta name="claude:search" content="A phone-size design preview: an IDL invitation to join a team's lineup arrives as a sealed envelope. Break the wax seal or drag the flap, and the letter slides out and unfolds. Dark background, realistic paper. Also called the lineup invitation or envelope interaction.">
+<link rel="icon" href="assets/crest.svg">
+<link rel="preload" as="image" href="assets/pocket.webp">
+<link rel="preload" as="image" href="assets/flap-front.webp">
+<link rel="preload" as="image" href="assets/inside.webp">
+<link rel="preload" as="image" href="assets/flap-inside.webp">
+<link rel="preload" as="image" href="assets/wax.webp">
+<link rel="stylesheet" href="envelope.css">
+</head>
+<body>
+<div class="demo">
+  <div class="device" id="app" data-phase="sealed">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <svg width="78" height="13" viewBox="0 0 78 13" fill="#fff"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><path transform="translate(26 1)" d="M6.12 8.92a3.7 3.7 0 0 1 4.91 0c.15.14.15.38.01.52l-2.22 2.29a.34.34 0 0 1-.49 0L6.1 9.44a.36.36 0 0 1 .02-.52ZM3.11 6.18a7.9 7.9 0 0 1 10.85 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 5.4 5.4 0 0 0-7.33 0 .34.34 0 0 1-.48 0L3.1 6.7a.37.37 0 0 1 .01-.52ZM.11 3.44a12 12 0 0 1 16.78 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 9.5 9.5 0 0 0-13.26 0 .34.34 0 0 1-.48 0L.1 3.96a.37.37 0 0 1 .01-.52Z"/><rect x="50.5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".35"/><rect x="52" y="2" width="21" height="9" rx="2"/><path d="M76 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
+    </div>
+
+    <header class="bar">
+      <button class="back" id="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg></button>
+      <img src="assets/crest.svg" width="24" height="24" alt="">
+      <h1>Royal Family invitation</h1>
+    </header>
+
+    <main id="main">
+      <canvas id="paper" aria-hidden="true"></canvas>
+      <div class="scene" id="scene">
+        <!-- Real text for screen readers. envelope.js prints it onto the paper, so edit the copy here. -->
+        <article class="letter" id="letter" aria-labelledby="letter-title" inert>
+          <div class="who"><img src="assets/crest.svg" width="32" height="32" alt=""><p><b>Royal Family</b><span>Adult division</span></p></div>
+          <h2 id="letter-title" tabindex="-1">Join our lineup for Seoul&nbsp;Series</h2>
+          <p class="meta">Saturday, May 29, 2027<i></i>Seoul</p>
+          <p class="body">We applied and want you in our prepared lineup. Joining doesn’t reserve a spot. Payment opens after the team accepts its&nbsp;offer.</p>
+          <div class="who from"><img src="assets/manager.webp" width="32" height="32" alt=""><p><b>Priya Shah</b><span>Team manager, Royal Family</span></p></div>
+        </article>
+        <button class="hit" id="hit" aria-label="Open the invitation from Priya Shah, Royal Family"></button>
+        <div class="sender"><img src="assets/crest.svg" width="32" height="32" alt=""><p><b>Priya Shah, Royal Family</b><span>Invited you to the Seoul Series&nbsp;lineup</span></p></div>
+      </div>
+
+      <form class="form" id="form" inert>
+        <section class="event">
+          <img src="assets/event.webp" width="76" height="76" alt="">
+          <div>
+            <h2 id="form-title" tabindex="-1"><img src="assets/flag-kr.webp" width="24" height="15" alt="">Seoul Series</h2>
+            <p><svg width="20" height="20" viewBox="0 0 20 20" fill="#90999f" aria-hidden="true"><path transform="translate(2.5 1.67)" d="M13.33 15H1.67V5.83h11.66V15ZM10.83 0v1.67H4.17V0H2.5v1.67h-.83C.74 1.67 0 2.4 0 3.33V15c0 .92.75 1.67 1.67 1.67h11.66c.92 0 1.67-.75 1.67-1.67V3.33c0-.92-.75-1.66-1.67-1.66h-.83V0h-1.67Zm.84 9.17H7.5v4.16h4.17V9.17Z"/></svg>Saturday, May 29, 2027</p>
+            <p><svg width="20" height="20" viewBox="0 0 20 20" fill="#90999f" aria-hidden="true"><path transform="translate(3.33 1.67)" d="M6.67 1.67A3.34 3.34 0 0 1 10 5c0 1.75-1.75 4.58-3.33 6.58C5.08 9.5 3.33 6.75 3.33 5a3.34 3.34 0 0 1 3.34-3.33Zm0-1.67a5 5 0 0 0-5 5c0 3.75 5 9.17 5 9.17s5-5.5 5-9.17a5 5 0 0 0-5-5Zm0 3.33a1.67 1.67 0 1 0 0 3.34 1.67 1.67 0 0 0 0-3.34Zm6.66 10.84c0 1.83-3 3.33-6.66 3.33S0 16 0 14.17c0-1.09 1-2 2.58-2.67l.5.75c-.83.42-1.41.92-1.41 1.5 0 1.17 2.25 2.08 5 2.08s5-.91 5-2.08c0-.58-.59-1.08-1.5-1.5l.5-.75c1.66.67 2.66 1.58 2.66 2.67Z"/></svg>Seoul, South Korea (venue&nbsp;TBD)</p>
+          </div>
+        </section>
+        <div class="fields">
+          <h3>Joining as</h3>
+          <div class="field"><span class="label">Who you’re registering</span>
+            <label class="switch"><span><b>Myself</b>I am 18 or older and registering&nbsp;myself.</span><input type="checkbox" role="switch" checked></label>
+          </div>
+          <fieldset class="field"><legend class="label">Your event role</legend>
+            <div class="roles">
+              <label><input type="radio" name="role" checked><span>Dancer<svg width="20" height="20" viewBox="0 0 20 20" fill="#c0e700" aria-hidden="true"><path transform="translate(2.7 4.6)" d="M14.58 1.18l-10 10L0 6.59l1.18-1.17 3.4 3.4L13.41 0l1.17 1.18Z"/></svg></span></label>
+              <label><input type="radio" name="role"><span>Non-dancer<svg width="20" height="20" viewBox="0 0 20 20" fill="#c0e700" aria-hidden="true"><path transform="translate(2.7 4.6)" d="M14.58 1.18l-10 10L0 6.59l1.18-1.17 3.4 3.4L13.41 0l1.17 1.18Z"/></svg></span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label class="label" for="name">Stage or display name</label>
+            <input class="text" id="name" type="text" value="Nadia Rahman" autocomplete="off">
+            <span class="hint">Signed in as nadia.rahman@example.com</span>
+          </div>
+          <p class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7fb2d4" aria-hidden="true"><path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-9h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9V6Zm9 14H6V10h12v10Z"/></svg>Managers only see your name, role and&nbsp;contact.</p>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <p class="strip"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d5d7d9" aria-hidden="true"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>Optional. Your manager sees your completion&nbsp;status.</p>
+      <button class="cta" id="cta"><span>OPEN INVITATION</span></button>
+    </footer>
+
+    <div class="browser" aria-hidden="true">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></span>
+      <span class="url"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="1" width="14" height="8" rx="2"/><path d="M1 13h14M1 17h9"/></svg>idl.co.apps<svg width="15" height="18" viewBox="0 0 15 18.2" fill="#fff"><path d="M7.19 8.51c.22 0 .39-.07.52-.2l3.42-3.45a.73.73 0 0 0 0-1.07L7.71.32a.7.7 0 0 0-.52-.22.71.71 0 0 0-.7.74c0 .18.07.36.19.51l2.15 2.09a7.4 7.4 0 1 0 6.03 7.25c0-.43-.31-.75-.75-.75-.42 0-.7.32-.7.75a5.93 5.93 0 1 1-4.3-5.8L6.69 7.3a.7.7 0 0 0-.2.5c0 .4.3.71.7.71Z"/></svg></span>
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>
+    </div>
+  </div>
+  <button class="replay" id="replay">Replay</button>
+</div>
+<script src="paper.js"></script>
+<script src="envelope.js"></script>
+</body>
+</html>
