@@ -11,61 +11,49 @@ const reduced = query.has('reduced') || matchMedia('(prefers-reduced-motion: red
 const metal = createBadge($('metal'));
 
 // ── Motion ────────────────────────────────────────────────────────────────
-const TOSS = { time: .95, high: 210 };                    // the team's flight: seconds, height towards the viewer in px
-const STEP_BACK = .3, LEAVE = 1.05;                       // seconds after the team has locked in
+const TOSS = { time: 1, high: 210 };                      // the team's flight: seconds, height towards the viewer in px
+const RIM = 9;                                            // it floats to just above its frame, and the last bit is the click
+const STEP_BACK = .28, LEAVE = .75;                       // seconds after the team has locked in
 const HOLD = 1.1;                                         // how long the message has the screen before the next steps
 const NEAR = 1.5, FAR = .56;                              // how close the wall is
-const GRAVITY = 1500, BOUNCE = .2;
-// Springs chase a goal. [speed in Hz, damping (1 = no bounce)]
+// Springs chase a goal. The soft start lets the goal itself move gently, so nothing begins or ends with a jerk.
+// [speed in Hz, damping (1 = no bounce), soft start in s]
 const SPRING = {
-  rx: [3.4, .34], ry: [2.4, .6], rz: [3, .5], z: [3.2, .8], drop: [1.25, .95],   // the check
-  teamX: [4.2, .32], teamY: [4.2, .32], zoom: [.95, .92], wall: [2.2, 1],
+  rx: [1.7, .8, 0], ry: [1.25, .86, 0], rz: [2, .8, 0], z: [1.35, .95, 0], show: [2.2, 1, 0], drop: [1.05, 1, .06],   // the check
+  teamX: [1.9, .5, 0], teamY: [1.9, .5, 0], lift: [2.6, .9, .02], zoom: [.95, 1, .1], wall: [1.15, 1, .06],
 };
-const S = {}, vel = {}, goal = {}, team = { y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
-let phase, clock = 0, last = 0, running = false, grab = null, middle = 0, below = 500, falling = false, wave = -1, ready = !metal;
+const S = {}, vel = {}, goal = {}, eased = {}, team = { y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
+let phase, clock = 0, last = 0, running = false, grab = null, middle = 0, below = 500, wave = -1, ready = !metal;
 
-// Falls onto the frame and bounces until it lies still. True on the first touch.
-function fall(b, dt) {
-  b.v -= GRAVITY * dt; b.z += b.v * dt;
-  if (b.z > 0) return false;
-  const first = !b.touched; b.touched = true;
-  b.z = 0; b.v *= -BOUNCE; if (b.v < 26) { b.v = 0; b.still = true; }
-  return first;
-}
 function step(dt) {
   clock += dt;
   if (phase === 'toss') {
     const u = Math.min(1, clock / TOSS.time);
-    team.z = 4 * TOSS.high * u * (1 - u);
-    team.y = below * (1 - u) ** 2.1;
-    team.ry = -290 * (1 - u) ** 2.2;                      // it has turned to face you well before it lands
-    team.rx = -34 * (1 - u) * Math.cos(u * 5);
-    team.rz = 18 * (1 - u) ** 2;
+    team.z = TOSS.high * 6.75 * u * (1 - u) ** 2 + RIM * u * u * (3 - 2 * u);              // high early, then it floats down to its frame
+    team.y = below * (1 - u) ** 2.2;
+    team.ry = -290 * (1 - u) ** 2.4;                      // it has turned to face you well before it lands
+    team.rx = -30 * (1 - u) ** 2;
+    team.rz = 18 * (1 - u) ** 2.2;
     if (u === 1) dock();
   }
   if (phase === 'docked') {
-    if (!team.still) fall(team, dt);
     if (clock > STEP_BACK) goal.zoom = FAR;
     if (clock > LEAVE) goal.wall = 0;
-    if (S.wall < .3) arrive();
+    if (S.wall < .05) arrive();                            // the check never shares the screen with the team's badge
   }
   if (wave >= 0) wave += 560 * dt;
   for (const k in SPRING) {
-    if (k === 'z' && falling) continue;
-    const [hz, damping] = SPRING[k], held = grab && 'rxry'.includes(k), w = 2 * Math.PI * (held ? 7 : hz);
-    vel[k] += (w * w * (goal[k] - S[k]) - 2 * (held ? .9 : damping) * w * vel[k]) * dt;
+    const held = grab && 'rxry'.includes(k), [hz, damping, soft] = held ? [5, .95, 0] : SPRING[k], w = 2 * Math.PI * hz;
+    eased[k] += (goal[k] - eased[k]) * (soft ? 1 - Math.exp(-dt / soft) : 1);
+    vel[k] += (w * w * (eased[k] - S[k]) - 2 * damping * w * vel[k]) * dt;
     S[k] += vel[k] * dt;
   }
-  if (phase === 'docked') { team.rx = S.teamX; team.ry = S.teamY; }
-  if (falling) {
-    if (fall(S, dt)) touchdown();
-    if (S.still) falling = false;
-  } else {
-    goal.z = (grab ? 14 : 0) + 34 * Math.abs(Math.sin(S.ry * Math.PI / 180));   // it leaves the frame to turn
-    if (S.z < 0) S.z = vel.z = 0;
-  }
+  if (phase === 'docked') { team.rx = S.teamX; team.ry = S.teamY; team.z = S.lift; }
+  if (S.touched) goal.z = (grab ? 14 : 0) + 34 * Math.abs(Math.sin(S.ry * Math.PI / 180));                // it leaves the frame to turn
+  if (S.z < 0) S.z = vel.z = 0;
+  if (phase === 'check' && !S.touched && S.z < 9) touchdown();
   if (phase === 'check' && S.touched && clock > HOLD) open();
-  if (phase === 'open' && S.drop < middle * .14) app.classList.add('open');     // the message has made room
+  if (phase === 'open' && S.drop < middle * .42) app.classList.add('open');     // the message has made room
 }
 function frame(now) {
   // shortcut: a stalled frame slows the motion instead of jumping, raise the cap if the timing must match a video
@@ -84,18 +72,22 @@ function draw() {
   if (phase === 'toss' || phase === 'docked') {
     metal.drawWall(middle, S.zoom, wave, clamp(S.wall, 0, 1));
     metal.draw(team, middle, { gold: true, zoom: S.zoom, fade: phase === 'toss' ? 1 : clamp(S.wall, 0, 1) });
-  } else if (phase !== 'wait') metal.draw(S, S.drop - content.scrollTop);
+  } else if (phase !== 'wait') {
+    // after a skip the team's badge fades first, then the steel one comes: never both
+    if (S.wall > .01) { metal.drawWall(middle, S.zoom, wave, S.wall); metal.draw(team, middle, { gold: true, zoom: S.zoom, fade: clamp(S.wall * 5 - 4, 0, 1) }); }
+    metal.draw(S, S.drop - content.scrollTop, { fade: clamp(S.show, 0, 1) });
+  }
 }
 
 // ── Steps ─────────────────────────────────────────────────────────────────
 function setPhase(next) { phase = app.dataset.phase = next; clock = 0; $('next').inert = next !== 'open'; }
-function set(values) { Object.assign(S, values); for (const k in SPRING) if (k in values) { goal[k] = S[k]; vel[k] = 0; } }
+function set(values) { Object.assign(S, values); for (const k in SPRING) if (k in values) { goal[k] = eased[k] = S[k]; vel[k] = 0; } }
 function start() {
   if (!ready) return;
-  clearTimeout(start.timer); grab = null; falling = false; wave = -1; content.scrollTop = 0;
+  clearTimeout(start.timer); grab = null; wave = -1; content.scrollTop = 0;
   app.classList.add('still'); app.classList.remove('on', 'open'); app.offsetWidth; app.classList.remove('still');
-  set({ y: 0, z: 0, rx: 0, ry: 0, rz: 0, drop: middle, teamX: 0, teamY: 0, zoom: NEAR, wall: 0 });
-  Object.assign(team, { y: 0, z: 0, rx: 0, ry: 0, rz: 0, v: 0, touched: false, still: false });
+  set({ y: 0, z: 0, rx: 0, ry: 0, rz: 0, drop: middle, teamX: 0, teamY: 0, lift: 0, show: 0, zoom: NEAR, wall: 0 });
+  Object.assign(team, { y: 0, z: 0, rx: 0, ry: 0, rz: 0 });
   if (!metal) return arrive();
   if (reduced) {                                          // the same two beats as still pictures
     set({ wall: 1, zoom: 1 }); setPhase('docked'); draw();
@@ -105,21 +97,19 @@ function start() {
   goal.wall = 1; team.y = below; setPhase('toss'); draw(); wake();
 }
 function dock() {
-  Object.assign(team, { y: 0, z: 0, rz: 0, v: 4 * TOSS.high / TOSS.time * BOUNCE });
-  setPhase('docked');
-  vel.teamX = 210; vel.teamY = 130;                       // it rocks as it locks in
-  vel.zoom = -.9;                                         // the wall takes the hit, and it runs out through the frames
-  wave = 0;
+  setPhase('docked'); team.rz = 0;
+  set({ teamX: 0, teamY: 0, lift: RIM }); goal.lift = 0;  // the click: it drops the last bit into its frame
+  vel.teamX = 46; vel.teamY = 30; vel.zoom = -.22;        // and the wall answers, just enough to feel it
+  wave = 0;                                               // it runs out through the frames
   buzz(18);
 }
 function arrive() {
   setPhase('check');
-  if (reduced || !metal) { app.classList.add('on'); draw(); start.timer = setTimeout(open, HOLD * 1000 + 400); return; }
-  set({ z: 120, ry: -88, rx: 18, rz: 0, wall: 0 }); goal.ry = goal.rx = 0;
-  Object.assign(S, { v: 0, touched: false, still: false }); falling = true;
+  if (reduced || !metal) { app.classList.add('on'); set({ show: 1, wall: 0 }); S.touched = true; draw(); start.timer = setTimeout(open, HOLD * 1000 + 400); return; }
+  set({ z: 105, ry: -78, rx: 14, rz: 0, show: S.wall > .3 ? -.9 : 0 }); goal.wall = goal.z = goal.ry = goal.rx = 0; goal.show = 1; S.touched = false;
 }
 function touchdown() {
-  vel.rx += 120; vel.drop = 90; clock = 0;               // the hold counts from the message
+  S.touched = true; clock = 0;                            // the hold counts from the message
   app.classList.add('on');
   buzz(10);
   $('title').focus({ preventScroll: true });
@@ -165,11 +155,14 @@ function fit() {
   draw();
 }
 app.style.setProperty('--speed', speed);
-for (const k in SPRING) S[k] = vel[k] = goal[k] = 0;
+for (const k in SPRING) S[k] = vel[k] = goal[k] = eased[k] = 0;
 setPhase('wait'); fit();
 new ResizeObserver(fit).observe(document.body);
 if (metal) {
-  Promise.all([metal.load('assets/crest.svg', 'assets/mark.svg'), document.fonts.ready]).then(() => { ready = true; setTimeout(start, 250); });
+  Promise.all([metal.load('assets/crest.svg', 'assets/mark.svg'), document.fonts.ready]).then(() => {
+    // draw everything once, invisibly: the first real frame then has nothing left to prepare
+    metal.drawWall(middle, NEAR, -1, .002); metal.draw(team, middle, { gold: true, fade: .002 }); metal.draw(team, middle, { fade: .002 }); metal.clear();
+    ready = true; setTimeout(start, 250); });
   $('metal').addEventListener('webglcontextlost', e => e.preventDefault());
   $('metal').addEventListener('webglcontextrestored', () => { metal.restore(); draw(); });
 } else { app.classList.add('no-gl'); start(); }

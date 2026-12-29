@@ -23,7 +23,7 @@ body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-fo
 main{position:relative;flex:1;min-height:0;overflow:hidden}
 .content{position:absolute;inset:0;padding:24px 20px;overflow-y:auto;overflow-x:hidden}
 footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:10px 20px 24px}
-footer button{height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
+footer button{height:42px;padding-top:2px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
 .ghost{border:1px solid #fff;color:#fff}
 .ghost:active{background:rgba(255,255,255,.1)}
 .cta{background:#c0e700;color:#0c0f13}
@@ -45,7 +45,7 @@ footer button{height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.0
 #app:not(.on) .hit,#app:not(.on) .ring{visibility:hidden}
 #app:not(.on) main{cursor:pointer}
 
-.rays{position:absolute;left:50%;top:0;width:900px;height:900px;margin:-450px;opacity:0;transition:opacity .7s;
+.rays{position:absolute;left:50%;top:0;width:900px;height:900px;margin:-450px;opacity:0;transition:opacity .7s;will-change:opacity,transform;
   background:repeating-conic-gradient(rgba(255,255,255,.055) 0 9.6deg,transparent 10deg 29.6deg,rgba(255,255,255,.055) 30deg);
   -webkit-mask:radial-gradient(circle,#000,rgba(0,0,0,.6) 32%,transparent 68%);mask:radial-gradient(circle,#000,rgba(0,0,0,.6) 32%,transparent 68%)}
 [data-phase=check] .rays{opacity:1;animation:turn 60s linear infinite}
@@ -55,7 +55,7 @@ h1,h2{font:700 16px/18px Haas,sans-serif;color:#fff}
 .head p{margin-top:4px;letter-spacing:.5px}
 .head h1,.head p{opacity:0;transform:translateY(10px)}
 .next>*{opacity:0;transform:translateY(18px)}
-.on .head h1,.on .head p,.open .next>*{opacity:1;transform:none;transition:opacity calc(.3s/var(--speed,1)),transform calc(.55s/var(--speed,1)) cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s)/var(--speed,1))}
+.on .head h1,.on .head p,.open .next>*{opacity:1;transform:none;transition:opacity calc(.5s/var(--speed,1)) ease-out,transform calc(.8s/var(--speed,1)) cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--d,0s)/var(--speed,1))}
 .head p{--d:.07s}.next>:nth-child(1){--d:0s}.next>:nth-child(2){--d:.08s}
 .still *{transition:none!important}
 

@@ -73,8 +73,8 @@ function draw() {
     metal.drawWall(middle, S.zoom, -1, clamp(S.wall, 0, 1));
     metal.draw(team, middle, { gold: true, zoom: S.zoom });
   } else if (phase !== 'wait') {
-    // after a skip the wall and the team's badge fade instead of vanishing
-    if (S.wall > .01 && metal) { metal.drawWall(middle, S.zoom, -1, S.wall); metal.draw(team, middle, { gold: true, zoom: S.zoom, fade: clamp(S.wall * 3 - 2, 0, 1) }); }
+    // after a skip the team's badge fades first, then the steel one comes: never both
+    if (S.wall > .01 && metal) { metal.drawWall(middle, S.zoom, -1, S.wall); metal.draw(team, middle, { gold: true, zoom: S.zoom, fade: clamp(S.wall * 5 - 4, 0, 1) }); }
     metal.draw(S, S.drop - content.scrollTop, { fade: clamp(S.show, 0, 1) });
   }
 }
@@ -101,7 +101,7 @@ function miss() {
 function arrive() {
   setPhase('check');
   if (reduced || !metal) { app.classList.add('on'); set({ show: 1 }); S.touched = true; draw(); start.timer = setTimeout(open, HOLD * 1000 + 400); return; }
-  set({ z: 105, ry: -78, rx: 14, rz: 0, show: 0 }); goal.wall = 0; goal.z = goal.ry = goal.rx = 0; goal.show = 1; S.touched = false;
+  set({ z: 105, ry: -78, rx: 14, rz: 0, show: S.wall > .3 ? -.9 : 0 }); goal.wall = 0; goal.z = goal.ry = goal.rx = 0; goal.show = 1; S.touched = false;
 }
 function touchdown() {
   S.touched = true; clock = 0;                            // the hold counts from the message
