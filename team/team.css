@@ -1,0 +1,111 @@
+@font-face{font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
+@font-face{font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
+@font-face{font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
+@font-face{font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+img,svg{display:block;flex:none}
+img{object-fit:cover}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #c0e700;outline-offset:3px}
+[tabindex="-1"]{outline:0}
+html,body{height:100%;background:#020608}
+body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-font-smoothing:antialiased}
+
+/* ── Demo chrome: only for the review link, not part of the app ── */
+.demo{min-height:100%;display:flex;align-items:center;justify-content:center;gap:24px}
+.replay{height:44px;padding:0 20px;border:1px solid #28353d;color:#d5d7d9;font:400 16px/20px Carbon,monospace}
+.replay:hover{border-color:#5a6a74;color:#fff}
+
+/* ── Screen ── */
+.device{position:relative;width:375px;height:812px;display:flex;flex-direction:column;background:#07141c;overflow:hidden;zoom:var(--zoom,1)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:3px 23px 0 35px;background:#061015;color:#fff;font:600 16px/21px -apple-system,"SF Pro Text",sans-serif}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+.cta{background:#c0e700;color:#0c0f13}
+.cta:active{background:#aecf0c}
+.ghost{border:1px solid #fff;color:#fff}
+.ghost:active{background:rgba(255,255,255,.1)}
+.browser{height:109px;display:flex;gap:10px;padding:13px 20px;color:#fff;font:500 17px/20px -apple-system,"SF Pro Text",sans-serif}
+.browser span{width:48px;height:48px;border-radius:24px;background:#111618;border:1px solid #272d30;display:grid;place-items:center}
+.browser .url{flex:1;width:auto;display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+
+/* ── Create team, step 3 ── team.js fades it and lifts the logo out ── */
+.form{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#061015;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar h1{font:700 20px/20px Carbon,monospace;letter-spacing:-.02em;color:#fff}
+.back{position:relative;width:24px;height:24px}
+.back::after{content:"";position:absolute;inset:-10px}
+.scroll{flex:1;min-height:0;overflow:hidden auto;padding:20px 20px 24px}
+.step{font:700 14px/14px Carbon,monospace;letter-spacing:-.02em;color:#fff}
+.segments{display:flex;gap:6px;margin-top:8px}
+.segments i{flex:1;height:4px;background:#c0e700}
+.note{display:flex;align-items:center;gap:8px;height:44px;margin-top:20px;padding:0 12px;border:1px solid rgba(92,134,163,.35);background:rgba(49,83,108,.22);line-height:18px}
+.scroll h2{margin-top:20px;font:700 16px/18px Haas,sans-serif;color:#fff}
+.field,.logo{margin-top:12px}
+.label{display:block;margin-bottom:4px;font:400 14px/16px Carbon,monospace;letter-spacing:-.01em}
+.tall{line-height:17px}
+.box{display:flex;align-items:center;gap:10px;height:44px;padding:0 11px;background:#121d22;border:1px solid #232a35;font:400 16px/18px Carbon,monospace;letter-spacing:-.01em;color:#fff}
+.box span{flex:1}
+.dim{opacity:.5}
+.box u{width:79px;padding-right:8px;text-align:right;font:700 14px/14px Carbon,monospace;letter-spacing:-.02em;text-underline-offset:3px;color:#c0e700}
+.area{height:120px;align-items:flex-start;padding:14px 12px;letter-spacing:.5px;font:400 14px/20px Haas,sans-serif}
+.pair{display:flex;gap:7px}
+.pair .box{flex:1;justify-content:center;gap:8px;color:#d5d7d9}
+.pair .on{color:#fff;border-color:rgba(192,231,0,.5);background:linear-gradient(rgba(192,231,0,0),rgba(192,231,0,.1)) #121d22}
+small{display:block;margin-top:4px;font-size:13px;line-height:15px;color:#90999f}
+small.chars{font-size:12px;line-height:16px;letter-spacing:.5px;color:rgba(213,215,217,.6)}
+.logo{position:relative;height:170px}
+.logo>:not(.label,small){position:absolute}
+.band{left:calc(50% - 222.5px);top:59px}
+.right{left:calc(50% + 67.5px);transform:scaleX(-1)}
+.halo{left:calc(50% - 55.5px);top:25px}
+#logo,#bare{left:calc(50% - 50.5px);top:30px;width:110px;height:110px}
+#bare{visibility:hidden}
+#app:not([data-phase=form]) #bare{visibility:visible}
+.camera{left:calc(50% + 22.5px);top:102px;width:36px;height:36px;display:grid;place-items:center;border:2px solid #061015;border-radius:50%;background:#c0e700}
+.logo small{position:absolute;left:0;right:0;bottom:0;text-align:center;line-height:16px;color:rgba(213,215,217,.6)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px 20px}
+.actions button{height:42px;padding-top:2px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}      /* Carbon sits high in its line */
+footer{border-top:1px solid #232a35;background:#07141c}
+
+/* ── The badge ── drawn by badge.js on the canvas ── */
+#metal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flyer{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0 12px 9px rgba(0,0,0,.42))}
+.touch{position:absolute;inset:0;touch-action:none;cursor:grab}
+.touch:active{cursor:grabbing}
+#app:not([data-phase=lifting],[data-phase=pressing],[data-phase=ready]) .touch{display:none}
+
+/* ── Team created ── */
+.result{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden}
+.on .result{visibility:visible}
+.content{position:relative;flex:1;min-height:0;padding:0 20px}
+.head{position:relative;text-align:center;transform:translateY(var(--drop,210px))}
+.seat{position:relative;width:96px;height:96px;margin:0 auto 16px}
+.ring{position:relative}
+.bed{fill:#050e14}
+.lock{opacity:0}
+.plain,.no-gl #metal{display:none}
+.no-gl .plain{display:block;position:absolute;inset:0}
+.tilt{position:absolute;inset:-8px;border-radius:50%;touch-action:none;cursor:grab}
+.tilt:active{cursor:grabbing}
+.rays{position:absolute;left:50%;top:calc(var(--drop,210px) + 48px);margin:-1198px;opacity:0;pointer-events:none}
+.on .rays{opacity:1;transition:opacity calc(.5s/var(--speed,1));animation:sway calc(7s/var(--speed,1)) ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(-10deg)}}
+.head h1{font:700 16px/18px Haas,sans-serif;color:#fff}
+.head p{margin-top:4px;letter-spacing:.5px;text-wrap:balance}
+.head h1,.head p,.result .actions{opacity:0;transform:translateY(10px)}
+.on :is(.head h1,.head p,.result .actions){opacity:1;transform:none;transition:opacity calc(.3s/var(--speed,1)),transform calc(.55s/var(--speed,1)) cubic-bezier(.2,.8,.2,1)}
+.on .head p{transition-delay:calc(.07s/var(--speed,1))}
+.on .result .actions{transition-delay:calc(.14s/var(--speed,1))}
+.result .actions{padding:0 20px 24px}
+.still *{transition:none!important}
+
+/* ── A real phone: the screen fills it, the drawn status and browser bars go ── */
+@media (max-width:500px){
+  .demo{height:100dvh;min-height:0;flex-direction:column;gap:0}
+  .device{width:100%;height:auto;flex:1;min-height:0;zoom:1}
+  .status,.browser{display:none}
+  .result .actions{padding-bottom:16px}
+  .replay{width:100%;height:calc(40px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:1px solid #15222a}
+}
+@media (prefers-reduced-motion:reduce){.on .rays{animation:none}}

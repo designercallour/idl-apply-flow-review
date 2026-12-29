@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061015">
+<meta name="robots" content="noindex">
+<title>Swap seat</title>
+<link rel="icon" href="assets/crest.svg">
+<link rel="stylesheet" href="swap.css">
+</head>
+<body>
+<div class="demo">
+  <div class="device" id="app" data-phase="ask">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <svg width="78" height="13" viewBox="0 0 78 13" fill="#fff"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><path transform="translate(26 1)" d="M6.12 8.92a3.7 3.7 0 0 1 4.91 0c.15.14.15.38.01.52l-2.22 2.29a.34.34 0 0 1-.49 0L6.1 9.44a.36.36 0 0 1 .02-.52ZM3.11 6.18a7.9 7.9 0 0 1 10.85 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 5.4 5.4 0 0 0-7.33 0 .34.34 0 0 1-.48 0L3.1 6.7a.37.37 0 0 1 .01-.52ZM.11 3.44a12 12 0 0 1 16.78 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 9.5 9.5 0 0 0-13.26 0 .34.34 0 0 1-.48 0L.1 3.96a.37.37 0 0 1 .01-.52Z"/><rect x="50.5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".35"/><rect x="52" y="2" width="21" height="9" rx="2"/><path d="M76 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
+    </div>
+
+    <main id="main">
+      <section class="screen" id="before" inert>
+        <header class="bar"><button class="back" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg></button><h1>Swap seat</h1></header>
+        <div class="scroll">
+          <h2>Going out</h2>
+          <ul><li class="row"><span class="face"><img src="assets/david.webp" alt=""></span><b>David Pina</b><span class="meta">Dancer<i></i><em>Paid seat</em></span></li></ul>
+          <p class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fdfeff" stroke-width="1.67" aria-hidden="true"><circle cx="8.33" cy="8.33" r="5.83"/><path d="m12.6 12.6 4.6 4.6"/></svg>Search by name</p>
+          <h2>Who comes in</h2>
+          <ul><li class="row"><span class="face"><img src="assets/mohamed.webp" alt=""></span><b>Mohamed Sessa</b><span class="meta">Dancer</span><svg class="radio" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#c0e700" stroke-width="1.67" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="4.17" fill="#c0e700" stroke="none"/></svg></li><li class="row"><span class="face"><img src="assets/pearl.webp" alt=""></span><b>Pearl Whitiora</b><span class="meta">Dancer</span><svg class="radio" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#90999f" stroke-width="1.67" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/></svg></li><li class="row locked"><span class="face"><img src="assets/samuel.webp" alt=""></span><b>Samuel Palmisano</b><span class="meta">Dancer</span><svg class="radio" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#90999f" stroke-width="1.67" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/></svg></li></ul>
+          <p class="missing"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#f4a94c" aria-hidden="true"><circle cx="6" cy="4" r="1.5"/><path d="M2.5 9.5v-.75C2.5 7.6 4.8 7 6 7s3.500 .6 3.500 1.750v.75z"/></svg>Profile incomplete</p>
+        </div>
+        <p class="legal"><svg width="18" height="18" viewBox="0 0 18 18" fill="#d5d7d9" aria-hidden="true"><path d="M8.25 6.75h1.5v-1.5h-1.5v1.5ZM9 15A6 6 0 1 1 9 3a6 6 0 0 1 0 12ZM9 1.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm-.75 11.25h1.5v-4.5h-1.5v4.5Z"/></svg>A swap is free. The seat is already&nbsp;paid.</p>
+        <footer><button class="cta" type="button">CONTINUE</button></footer>
+      </section>
+
+      <section class="screen" id="after" inert>
+        <header class="bar"><button class="back" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg></button><h1>Application</h1></header>
+        <div class="scroll">
+          <div class="event">
+            <img src="assets/event.webp" width="76" height="76" alt="">
+            <div>
+              <h2><img src="assets/flag.webp" width="24" height="15" alt="">Seoul Series</h2>
+              <p><svg width="20" height="20" viewBox="0 0 20 20" fill="#90999f" aria-hidden="true"><path d="M15.83 15.83H4.17V6.67h11.66v9.16ZM13.33.83V2.5H6.67V.83H5V2.5h-.83c-.93 0-1.67.74-1.67 1.67v11.66c0 .93.75 1.67 1.67 1.67h11.66c.92 0 1.67-.75 1.67-1.67V4.17c0-.93-.75-1.67-1.67-1.67H15V.83h-1.67Zm.84 9.17H10v4.17h4.17V10Z"/></svg>Saturday, May 29, 2027</p>
+              <p><svg width="20" height="20" viewBox="2 1 24 24" fill="#90999f" aria-hidden="true"><g transform="translate(6 2)"><path d="M8 2c2.2 0 4 1.8 4 4 0 2.1-2.1 5.5-4 7.9C6.1 11.4 4 8.1 4 6c0-2.2 1.8-4 4-4Zm0-2C4.7 0 2 2.7 2 6c0 4.5 6 11 6 11s6-6.6 6-11c0-3.3-2.7-6-6-6Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 13c0 2.2-3.6 4-8 4s-8-1.8-8-4c0-1.3 1.2-2.4 3.1-3.2l.6.9C2.7 15.2 2 15.8 2 16.5 2 17.9 4.7 19 8 19s6-1.1 6-2.5c0-.7-.7-1.3-1.8-1.8l.6-.9c2 .8 3.2 1.9 3.2 3.2Z"/></g></svg>Seoul, South Korea (venue&nbsp;TBD)</p>
+            </div>
+          </div>
+          <div class="tabs"><span>Details</span><span class="on">Lineup (20)</span></div>
+          <div class="filters"><p>All statuses<svg width="20" height="20" viewBox="0 0 20 20" fill="#90999f" aria-hidden="true"><path d="M6.175 7.15 10 10.975l3.825-3.825L15 8.334l-5 5-5-5L6.175 7.15Z"/></svg></p><p>All roles<svg width="20" height="20" viewBox="0 0 20 20" fill="#90999f" aria-hidden="true"><path d="M6.175 7.15 10 10.975l3.825-3.825L15 8.334l-5 5-5-5L6.175 7.15Z"/></svg></p></div>
+          <div class="group"><h2>Confirmed</h2><span>14 of 20 paid</span><u>SELECT</u></div>
+          <ul id="rows">
+          <li class="row" id="seat"><span class="face"><img src="assets/mohamed.webp" alt=""></span><b>Mohamed Sessa</b><span class="meta">Dancer<i></i><em class="new">Joined today</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/aiyana.webp" alt=""></span><b>Aiyana Dothard</b><span class="meta">Dancer<i></i><em class="paid">Paid</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/amber.webp" alt=""></span><b>Amber Bendell</b><span class="meta">Non-Dancer<i></i><em class="paid">Paid</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/bailey.webp" alt=""></span><b>Bailey Tomokino</b><span class="meta">Dancer</span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/cayle.webp" alt=""></span><b>Cayle Bynoe</b><span class="meta">Dancer<i></i><em class="paid">Paid</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/chance.webp" alt=""></span><b>Chance Heremaia-Bristow</b><span class="meta">Dancer<i></i><em class="paid">Paid</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/christian.webp" alt=""></span><b>Christian Segi</b><span class="meta">Dancer</span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          <li class="row"><span class="face"><img src="assets/daisy.webp" alt=""></span><b>Daisy Martin</b><span class="meta">Dancer<i></i><em class="paid">Paid</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></li>
+          </ul>
+        </div>
+        <footer><button class="cta" type="button">ADD PEOPLE</button></footer>
+        <p class="toast" id="toast" role="status"><svg width="20" height="20" viewBox="0 0 20 20" fill="#c0e700" aria-hidden="true"><path d="M10 1.670a8.330 8.330 0 1 0 0 16.660 8.330 8.330 0 0 0 0-16.660ZM8.330 14.170 4.170 10l1.170-1.180 2.990 2.990 6.330-6.330 1.170 1.180-7.500 7.510Z"/></svg><span></span></p>
+      </section>
+    </main>
+
+    <div class="browser" aria-hidden="true">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></span>
+      <span class="url"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="1" width="14" height="8" rx="2"/><path d="M1 13h14M1 17h9"/></svg>idl.co.apps<svg width="15" height="18" viewBox="0 0 15 18.2" fill="#fff"><path d="M7.19 8.51c.22 0 .39-.07.52-.2l3.42-3.45a.73.73 0 0 0 0-1.07L7.71.32a.7.7 0 0 0-.52-.22.71.71 0 0 0-.7.74c0 .18.07.36.19.51l2.15 2.09a7.4 7.4 0 1 0 6.03 7.25c0-.43-.31-.75-.75-.75-.42 0-.7.32-.7.75a5.93 5.93 0 1 1-4.3-5.8L6.69 7.3a.7.7 0 0 0-.2.5c0 .4.3.71.7.71Z"/></svg></span>
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="question">
+      <button class="close" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="#90999f" aria-hidden="true"><path d="M4.940 5.720 8 8.780l3.060-3.060.94.950-4 4-4-4 .94-.950Z"/></svg>Close</button>
+      <div class="body">
+        <h2 id="question">Swap David Pina for Mohamed&nbsp;Sessa <br>in the Seoul Series&nbsp;lineup?</h2>
+        <div class="cards" id="cards">
+        <div class="card out" id="going">
+          <span class="face"><img src="assets/david.webp" alt=""></span><span class="tag">Going out</span><b>David Pina</b><span class="chip">Dancer</span><span class="door"><svg width="18" height="18" viewBox="0 0 18 18" fill="#fe2424" aria-hidden="true"><path d="M12.75 5.25 11.69 6.31l1.94 1.94H6v1.5h7.63l-1.94 1.94 1.06 1.06L16.5 9M3 3.75h6v-1.5H3c-.83 0-1.5.68-1.5 1.5v10.5c0 .83.68 1.5 1.5 1.5h6v-1.5H3V3.75Z"/></svg></span></div>
+        <div class="card in" id="coming">
+          <span class="face"><img src="assets/mohamed.webp" alt=""></span><span class="tag">Coming in</span><b>Mohamed Sessa</b><span class="chip">Dancer</span><span class="door"><svg width="18" height="18" viewBox="0 0 18 18" fill="#c0e700" aria-hidden="true"><path d="M12.75 5.25 11.69 6.31l1.94 1.94H6v1.5h7.63l-1.94 1.94 1.06 1.06L16.5 9M3 3.75h6v-1.5H3c-.83 0-1.5.68-1.5 1.5v10.5c0 .83.68 1.5 1.5 1.5h6v-1.5H3V3.75Z"/></svg></span><span class="meta">Dancer<i></i><em class="new">Joined today</em></span><svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg></div>
+          <span class="badge" id="badge"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.500 13v14m3.500-3.500L16.500 27 13 23.500M24.500 27V13m3.500 3.500L24.500 13 21 16.500"/></svg></span>
+        </div>
+        <p class="note">The paid seat moves for&nbsp;free.<br>David leaves this&nbsp;lineup.</p>
+        <div class="actions"><button class="ghost" type="button">CANCEL</button><button class="cta" id="swap" type="button">SWAP</button></div>
+      </div>
+    </div>
+    <div id="mover" aria-hidden="true"></div>
+  </div>
+  <button class="replay" id="replay">Replay</button>
+</div>
+<script src="swap.js"></script>
+</body>
+</html>

@@ -97,8 +97,8 @@ dd span{height:18px;padding:0 6px;border:1px solid #90999f;font:700 10px/16px Ca
 .rulebook span{display:flex;align-items:center;gap:4px;margin-left:auto;color:#c0e700}
 .agree{display:flex;align-items:center;gap:12px;height:20px;margin:16px 0}
 .agree span{width:20px;height:20px;display:grid;place-items:center;border-radius:2px;background:#c0e700}
-.actions{display:flex;gap:11px}
-.actions>*{flex:1 1 0;width:auto}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.actions>*{width:auto}
 [data-phase]:not([data-phase=ask]) .sheet{transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .36s cubic-bezier(.5,0,.8,.4),visibility 0s .36s}
 [data-phase]:not([data-phase=ask]) .overlay{opacity:0;pointer-events:none}
 

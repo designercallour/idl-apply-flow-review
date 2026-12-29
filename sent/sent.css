@@ -118,9 +118,9 @@ footer .cta{display:block;width:100%;height:44px;font:700 16px/16px Carbon,monos
 .head h1,.head p{opacity:0;transform:translateY(10px)}
 .on .head h1,.on .head p{opacity:1;transform:none;transition:opacity calc(.3s/var(--speed,1)),transform calc(.55s/var(--speed,1)) cubic-bezier(.2,.8,.2,1)}
 .on .head p{transition-delay:calc(.07s/var(--speed,1))}
-.actions{display:flex;gap:13px;padding:0 20px 24px;opacity:0;transform:translateY(10px)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0 20px 24px;opacity:0;transform:translateY(10px)}
 .on .actions{opacity:1;transform:none;transition:opacity calc(.3s/var(--speed,1)) calc(.14s/var(--speed,1)),transform calc(.55s/var(--speed,1)) calc(.14s/var(--speed,1)) cubic-bezier(.2,.8,.2,1)}
-.actions button{flex:1 1 0;height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
+.actions button{height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
 
 /* Next steps rise: durations and curve from Figma, .7 s, then .15 s, then .6 s */
 .next>*{opacity:0;transform:translateY(120px)}

@@ -22,8 +22,8 @@ body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-fo
 .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:3px 23px 0 35px;color:#fff;font:600 16px/21px -apple-system,"SF Pro Text",sans-serif}
 main{position:relative;flex:1;min-height:0;overflow:hidden}
 .content{position:absolute;inset:0;padding:24px 20px;overflow-y:auto;overflow-x:hidden}
-footer{position:relative;z-index:2;display:flex;gap:13px;padding:10px 20px 24px}
-footer button{flex:1 1 0;height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
+footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:10px 20px 24px}
+footer button{height:42px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em}
 .ghost{border:1px solid #fff;color:#fff}
 .ghost:active{background:rgba(255,255,255,.1)}
 .cta{background:#c0e700;color:#0c0f13}
