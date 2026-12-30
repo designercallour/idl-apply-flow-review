@@ -1,0 +1,87 @@
+@font-face{font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
+@font-face{font-family:Haas;font-weight:500;src:url(assets/fonts/neuehaas-500.ttf)}
+@font-face{font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
+@font-face{font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
+@font-face{font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+img,svg{display:block;flex:none}
+img{object-fit:cover}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+b{font-weight:500}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid #c0e700;outline-offset:3px}
+[tabindex="-1"]{outline:0}
+html,body{height:100%;background:#020608}
+body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-font-smoothing:antialiased}
+
+/* ── Demo chrome: only for the review link, not part of the app ── */
+.demo{min-height:100%;display:flex;align-items:center;justify-content:center;gap:24px}
+.replay{height:44px;padding:0 20px;border:1px solid #28353d;color:#d5d7d9;font:400 16px/20px Carbon,monospace}
+.replay:hover{border-color:#5a6a74;color:#fff}
+
+/* ── Screen ── */
+.device{position:relative;width:375px;height:812px;display:flex;flex-direction:column;background:#07141c;overflow:hidden;zoom:var(--zoom,1)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:3px 23px 0 35px;background:#061015;color:#fff;font:600 16px/21px -apple-system,"SF Pro Text",sans-serif}
+.cta{background:#c0e700;color:#0c0f13}
+.cta:active{background:#aecf0c}
+.ghost{border:1px solid #fff;color:#fff}
+.ghost:active{background:rgba(255,255,255,.1)}
+.browser{height:74px;display:flex;gap:10px;padding:13px 20px;color:#fff;font:500 17px/20px -apple-system,"SF Pro Text",sans-serif}
+.browser span{width:48px;height:48px;border-radius:24px;background:#111618;border:1px solid #272d30;display:grid;place-items:center}
+.browser .url{flex:1;width:auto;display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+
+/* ── Event page ── */
+.page{position:relative;flex:1;min-height:0;overflow:hidden auto}
+.sheetless{position:relative}
+.sheetless img,.foot{width:100%;height:auto}
+.foot{position:relative;z-index:1;box-shadow:0 -6px 20px rgba(0,0,0,.65)}
+.browser{background:#07141c}
+.view{position:absolute;left:5.6%;top:55.12%;width:88.8%;height:15.05%}      /* the map on the page: 333 × 166 at 21, 608 of 375 × 1103 */
+
+/* ── Sheet ── */
+.overlay{position:absolute;inset:0;z-index:2;background:#000;opacity:0;visibility:hidden}
+.sheet{position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(100% - 152px);visibility:hidden}
+.close{position:absolute;left:50%;top:0;width:70px;height:25px;margin-left:-35px;display:flex;align-items:center;gap:4px;padding-left:5px;background:#061015;border:1px solid #232a35;border-bottom:0;border-radius:8px 8px 0 0;font:700 14px/14px Carbon,monospace;letter-spacing:-.02em;color:#fff;touch-action:none}
+.close::after{content:"";position:absolute;inset:-12px -16px 0}
+.body{position:absolute;inset:24px 0 0;overflow:hidden auto;overscroll-behavior:contain;background:#202630;border-radius:24px 24px 0 0}
+.pinned{position:sticky;top:0;z-index:1;padding:20px 20px 0;background:#202630}
+.pinned::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(#202630,rgba(32,38,48,0));pointer-events:none}
+h2{font:700 16px/20px Haas,sans-serif;color:#fff;touch-action:none}
+.slot{position:relative;height:209px;margin-top:16px}
+.list{padding:10px 20px 40px}
+.key{display:flex;justify-content:space-between;max-width:323px;font-size:12px;line-height:16px;color:#90999f}
+.key span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+section{padding:20px 0 15px;border-bottom:1px solid rgba(194,194,194,.1)}
+h3{display:flex;justify-content:space-between;font:500 14px/18px Haas,sans-serif;color:#fff}
+h3 span{font:700 14px/18px Carbon,monospace;color:#d5d7d9}
+section+section{padding-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{position:relative;height:32px;display:flex;align-items:center;gap:8px;padding:0 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font:400 14px/18px Haas,sans-serif;color:#fff;transition:background .25s,border-color .25s}
+.chip::after{content:"";position:absolute;inset:-5px -4px}
+.chip img{outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
+.here svg{margin-right:-2px}
+.chip.here{background:rgba(192,231,0,.12);border-color:#c0e700}
+.chip[aria-pressed=true]{background:rgba(255,255,255,.18);border-color:#fff}
+.info{display:flex;align-items:center;gap:8px;height:44px;margin-top:20px;padding:0 12px;background:linear-gradient(rgba(244,169,76,.12),rgba(244,169,76,.12)) #061015;border:1px solid rgba(244,169,76,.32);line-height:18px;color:#f4a94c}
+
+/* ── Map ── */
+.stage{position:absolute;inset:0;overflow:hidden;cursor:pointer}
+.stage canvas{position:absolute;left:0;top:0}
+.stage::after{content:"";position:absolute;inset:0;border:1px solid #232a35}
+.labels b,.city,.spot{position:absolute;left:0;top:0}
+.labels b{font:700 8px/10px Carbon,monospace;white-space:nowrap;text-align:center;color:#fff}
+.labels .big{font-size:9px;line-height:11px}
+.labels .big,.labels .dark{color:#07141c}
+.labels .right{text-align:right}
+.city{overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.city text{font:700 8px/10px Carbon,monospace}
+
+/* ── A real phone: the screen fills it, the drawn status and browser bars go ── */
+@media (max-width:500px){
+  .demo{height:100dvh;min-height:0;flex-direction:column;gap:0}
+  .device{width:100%;height:auto;flex:1;min-height:0;zoom:1}
+  .status,.browser{display:none}
+  .sheet{height:calc(100% - 56px)}
+  .replay{width:100%;height:calc(40px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:1px solid #15222a}
+}

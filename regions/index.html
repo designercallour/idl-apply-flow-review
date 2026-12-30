@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061015">
+<meta name="robots" content="noindex">
+<title>Designated regions</title>
+<link rel="icon" href="assets/crest.svg">
+<link rel="stylesheet" href="regions.css">
+</head>
+<body>
+<div class="demo">
+  <div class="device" id="app" data-phase="page">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <svg width="78" height="13" viewBox="0 0 78 13" fill="#fff"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><path transform="translate(26 1)" d="M6.12 8.92a3.7 3.7 0 0 1 4.91 0c.15.14.15.38.01.52l-2.22 2.29a.34.34 0 0 1-.49 0L6.1 9.44a.36.36 0 0 1 .02-.52ZM3.11 6.18a7.9 7.9 0 0 1 10.85 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 5.4 5.4 0 0 0-7.33 0 .34.34 0 0 1-.48 0L3.1 6.7a.37.37 0 0 1 .01-.52ZM.11 3.44a12 12 0 0 1 16.78 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 9.5 9.5 0 0 0-13.26 0 .34.34 0 0 1-.48 0L.1 3.96a.37.37 0 0 1 .01-.52Z"/><rect x="50.5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".35"/><rect x="52" y="2" width="21" height="9" rx="2"/><path d="M76 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
+    </div>
+
+    <!-- The event page is a picture: only its map can be tapped. -->
+    <main class="page" id="page">
+      <div class="sheetless">
+        <img src="assets/page.webp" width="1125" height="3309" alt="Seoul Series event page">
+        <button class="view" id="view" type="button" aria-label="View region" aria-haspopup="dialog"></button>
+      </div>
+    </main>
+    <img class="foot" src="assets/foot.webp" width="1125" height="195" alt="">
+
+    <div class="browser" aria-hidden="true">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></span>
+      <span class="url"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="1" width="14" height="8" rx="2"/><path d="M1 13h14M1 17h9"/></svg>idl.co.apps<svg width="15" height="18" viewBox="0 0 15 18.2" fill="#fff"><path d="M7.19 8.51c.22 0 .39-.07.52-.2l3.42-3.45a.73.73 0 0 0 0-1.07L7.71.32a.7.7 0 0 0-.52-.22.71.71 0 0 0-.7.74c0 .18.07.36.19.51l2.15 2.09a7.4 7.4 0 1 0 6.03 7.25c0-.43-.31-.75-.75-.75-.42 0-.7.32-.7.75a5.93 5.93 0 1 1-4.3-5.8L6.69 7.3a.7.7 0 0 0-.2.5c0 .4.3.71.7.71Z"/></svg></span>
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="title" inert>
+      <button class="close" id="close" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="#90999f" aria-hidden="true"><path d="M4.94 5.72 8 8.78l3.06-3.06.94.95-4 4-4-4 .94-.95Z"/></svg>Close</button>
+      <div class="body" id="body">
+        <div class="pinned"><h2 id="title" tabindex="-1">Designated regions</h2><div class="slot" id="slot">
+    <div class="stage" id="stage" aria-hidden="true">
+      <canvas id="map"></canvas>
+      <div class="labels" id="labels"><b class="big" data-label="0">CHINA</b><b class="dark" data-label="1">MONGOLIA</b><b class="right" data-label="2">MAINLAND<br>SE ASIA</b><b class="" data-label="3">JAPAN</b><b class="" data-label="4">TAIWAN</b><b class="" data-label="5">PHILIPPINES</b></div>
+      <svg class="city" id="city" width="53" height="36" viewBox="0 0 53 36">
+        <defs><linearGradient id="rim" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#edf0f2"/><stop offset="1" stop-color="#8c949e"/></linearGradient><clipPath id="disc"><circle cx="42" cy="11" r="8"/></clipPath></defs>
+        <ellipse cx="42" cy="28.5" rx="4" ry="1.5" fill="#000" opacity=".3"/>
+        <path d="m33 15 9 13 9-13z" fill="#e8ebed"/><circle cx="42" cy="11" r="11" fill="url(#rim)"/><circle cx="42" cy="11" r="8" fill="#fff"/><image href="assets/flag-kr.svg" x="27" y="1" width="30" height="20" clip-path="url(#disc)"/>
+        <path d="M7.5 22.5h25.4l3.3 5.5-3.3 5.5H7.5z" fill="#07141c" stroke="#fff" stroke-opacity=".3"/><text x="11" y="31" fill="#fff">SEOUL</text>
+      </svg>
+      <svg class="spot" id="here" width="10" height="12" viewBox="-1 -1 10 12" fill="#fff" fill-rule="evenodd" stroke="#07141c" stroke-width="2" paint-order="stroke"><path d="M4 0C1.79 0 0 1.79 0 4c0 3 4 6 4 6s4-3 4-6c0-2.21-1.79-4-4-4Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+    </div>
+        </div></div>
+        <div class="list">
+          <p class="key"><span><svg width="10" height="10" viewBox="0 0 10 10" fill="#c0e700" aria-hidden="true"><path d="m5 0 4.33 2.5v5L5 10 .67 7.5v-5z"/></svg>Designated region</span><span><svg width="10" height="10" viewBox="0 0 10 10" fill="#3a424d" aria-hidden="true"><path d="m5 0 4.33 2.5v5L5 10 .67 7.5v-5z"/></svg>Not included</span><span id="keyHere"><svg width="8" height="10" viewBox="0 0 8 10" fill="#fff" fill-rule="evenodd" aria-hidden="true"><path d="M4 0C1.79 0 0 1.79 0 4c0 3 4 6 4 6s4-3 4-6c0-2.21-1.79-4-4-4Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>Your location</span></p>
+          <section><h3>East Asia<span>6 countries</span></h3><div class="chips"><button class="chip" type="button" data-country="china" aria-pressed="false"><img src="assets/flags/china.webp" width="24" height="15" alt="">China</button><button class="chip here" type="button" data-country="japan" aria-pressed="false"><svg width="8" height="10" viewBox="0 0 8 10" fill="#fff" fill-rule="evenodd" role="img" aria-label="Your location"><path d="M4 0C1.79 0 0 1.79 0 4c0 3 4 6 4 6s4-3 4-6c0-2.21-1.79-4-4-4Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg><img src="assets/flags/japan.webp" width="24" height="15" alt="">Japan</button><button class="chip" type="button" data-country="mongolia" aria-pressed="false"><img src="assets/flags/mongolia.webp" width="24" height="15" alt="">Mongolia</button><button class="chip" type="button" data-country="taiwan" aria-pressed="false"><img src="assets/flags/taiwan.webp" width="24" height="15" alt="">Taiwan</button><button class="chip" type="button" data-country="northkorea" aria-pressed="false"><img src="assets/flags/northkorea.webp" width="24" height="15" alt="">North Korea</button><button class="chip" type="button" data-country="southkorea" aria-pressed="false"><img src="assets/flags/southkorea.webp" width="24" height="15" alt="">South Korea</button></div></section>
+          <section><h3>Mainland Southeast Asia<span>5 countries</span></h3><div class="chips"><button class="chip" type="button" data-country="cambodia" aria-pressed="false"><img src="assets/flags/cambodia.webp" width="24" height="15" alt="">Cambodia</button><button class="chip" type="button" data-country="laos" aria-pressed="false"><img src="assets/flags/laos.webp" width="24" height="15" alt="">Laos</button><button class="chip" type="button" data-country="myanmar" aria-pressed="false"><img src="assets/flags/myanmar.webp" width="24" height="15" alt="">Myanmar</button><button class="chip" type="button" data-country="thailand" aria-pressed="false"><img src="assets/flags/thailand.webp" width="24" height="15" alt="">Thailand</button><button class="chip" type="button" data-country="vietnam" aria-pressed="false"><img src="assets/flags/vietnam.webp" width="24" height="15" alt="">Vietnam</button></div></section>
+          <section><h3>Also included<span>1 country</span></h3><div class="chips"><button class="chip" type="button" data-country="philippines" aria-pressed="false"><img src="assets/flags/philippines.webp" width="24" height="15" alt="">Philippines</button></div></section>
+          <p class="info"><svg width="18" height="18" viewBox="0 0 18 18" fill="#f4a94c" aria-hidden="true"><path d="M8.25 6.75h1.5v-1.5h-1.5v1.5ZM9 15A6 6 0 1 1 9 3a6 6 0 0 1 0 12ZM9 1.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm-.75 11.25h1.5v-4.5h-1.5v4.5Z"/></svg>Outside these regions? You can still&nbsp;apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="replay" id="replay">Replay</button>
+</div>
+<script src="map.js"></script>
+<script src="regions.js"></script>
+</body>
+</html>
