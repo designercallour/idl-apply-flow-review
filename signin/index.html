@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03090c">
+<meta name="robots" content="noindex">
+<title>Sign in</title>
+<link rel="icon" href="assets/crest.svg">
+<link rel="preload" href="assets/fonts/neuehaas-400.woff2" as="font" crossorigin>
+<link rel="preload" href="assets/fonts/carbonplus-400.otf" as="font" crossorigin>
+<link rel="preload" href="assets/fonts/neuehaas-700.ttf" as="font" crossorigin>
+<link rel="preload" href="assets/fonts/neuehaas-900.ttf" as="font" crossorigin>
+<link rel="preload" href="assets/fonts/carbonplus-700.otf" as="font" crossorigin>
+<link rel="stylesheet" href="signin.css">
+</head>
+<body>
+<div class="demo">
+  <div class="device" id="app" data-phase="email">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <svg width="78" height="13" viewBox="0 0 78 13" fill="#fff"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><path transform="translate(26 1)" d="M6.12 8.92a3.7 3.7 0 0 1 4.91 0c.15.14.15.38.01.52l-2.22 2.29a.34.34 0 0 1-.49 0L6.1 9.44a.36.36 0 0 1 .02-.52ZM3.11 6.18a7.9 7.9 0 0 1 10.85 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 5.4 5.4 0 0 0-7.33 0 .34.34 0 0 1-.48 0L3.1 6.7a.37.37 0 0 1 .01-.52ZM.11 3.44a12 12 0 0 1 16.78 0c.14.14.15.37.01.52l-1.29 1.33a.34.34 0 0 1-.48 0 9.5 9.5 0 0 0-13.26 0 .34.34 0 0 1-.48 0L.1 3.96a.37.37 0 0 1 .01-.52Z"/><rect x="50.5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".35"/><rect x="52" y="2" width="21" height="9" rx="2"/><path d="M76 4.5v4a2 2 0 0 0 0-4Z" opacity=".4"/></svg>
+    </div>
+
+    <!-- The screen the manager wanted to go to. It is a picture. -->
+    <main class="page" id="page" tabindex="-1" inert><img src="assets/page.webp" width="1125" height="2562" alt="Apply form for Seoul Series"></main>
+    <img class="foot" src="assets/foot.webp" width="1125" height="279" alt="">
+
+    <div class="browser" aria-hidden="true">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></span>
+      <span class="url"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="1" width="14" height="8" rx="2"/><path d="M1 13h14M1 17h9"/></svg>idl.co.apps<svg width="15" height="18" viewBox="0 0 15 18.2" fill="#fff"><path d="M7.19 8.51c.22 0 .39-.07.52-.2l3.42-3.45a.73.73 0 0 0 0-1.07L7.71.32a.7.7 0 0 0-.52-.22.71.71 0 0 0-.7.74c0 .18.07.36.19.51l2.15 2.09a7.4 7.4 0 1 0 6.03 7.25c0-.43-.31-.75-.75-.75-.42 0-.7.32-.7.75a5.93 5.93 0 1 1-4.3-5.8L6.69 7.3a.7.7 0 0 0-.2.5c0 .4.3.71.7.71Z"/></svg></span>
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>
+    </div>
+
+    <section class="sign" id="sign" aria-label="Sign in">
+      <canvas id="band" aria-hidden="true"></canvas>
+      <svg class="logo" width="153" height="18" viewBox="0 0 153 18" fill="#fff" role="img" aria-label="IDL Community"><path d="M55.6334 7.71341L58.2153 0H46.5664L43.9846 7.71341H55.6334Z"/><path d="M61.0754 10.4326H43.0806L40.545 18.0009H61.087L61.0754 10.4326Z"/><path d="M15.9172 5.14131L17.1111 5.14421V5.14131V0H0V5.14131H15.9172Z"/><path d="M17.1256 7.71677H17.1111L0 7.71387V17.9994H13.686L17.1227 7.71677H17.1256Z"/><path d="M30.487 7.70471L41.2665 7.71632C41.2433 3.45173 37.7718 0 33.4861 0H22.4226L20.7042 5.15002L31.3418 5.16163L30.487 7.70761V7.70471Z"/><path d="M29.6235 10.2773L30.4783 7.73131L19.8436 7.7168L16.4069 17.9994H30.9941C34.3439 17.9994 37.3198 16.3998 39.1918 13.9293C40.0002 12.8581 40.6087 11.6272 40.9507 10.2918L29.6264 10.2773H29.6235Z"/><path d="M65.4336 0H153V17.9989H65.4336V0ZM78.285 10.5062H76.9839V11.171C76.9839 11.4003 76.8709 11.5658 76.3464 11.5658H74.4861C74.1297 11.5658 73.8486 11.2871 73.8486 10.9155V7.09506C73.8486 6.70025 74.092 6.44478 74.4861 6.44478H76.3464C76.755 6.44478 76.9839 6.67412 76.9839 6.94411V7.47827H78.285V7.07184C78.285 6.00932 77.3809 5.2313 76.3088 5.2313H74.5498C73.3908 5.2313 72.5475 6.07319 72.5475 7.14732V10.8516C72.5475 11.9112 73.3763 12.7676 74.5498 12.7676H76.2827C77.3172 12.7676 78.285 12.219 78.285 11.1187V10.5062ZM86.9434 7.17345C86.9434 6.09932 86.0364 5.2313 84.8773 5.2313H83.0923C81.9709 5.2313 81.0263 6.09932 81.0263 7.17345V10.84C81.0263 11.9112 81.9333 12.7676 83.13 12.7676H84.8397C86.0364 12.7676 86.9434 11.9112 86.9434 10.84V7.17345ZM85.6684 10.9039C85.6684 11.2609 85.3613 11.5803 84.9295 11.5803H83.0402C82.5939 11.5803 82.3013 11.2609 82.3013 10.9039V7.09506C82.3013 6.72638 82.5939 6.41865 83.0025 6.41865H84.9672C85.3613 6.41865 85.6684 6.72638 85.6684 7.09506V10.9039ZM96.2364 5.29517H95.1411C95.1411 5.29517 93.1764 7.73374 93.1272 7.90211L91.035 5.29517H89.9397V12.7038H91.2408V7.49278L92.7563 9.37106H93.4199L94.9383 7.49278V12.7038H96.2364V5.29517ZM105.724 5.29517H104.628C104.628 5.29517 102.664 7.73374 102.611 7.90211L100.522 5.29517H99.4239V12.7038H100.725V7.49278L102.243 9.37106H102.907L104.423 7.49278V12.7038H105.724V5.29517ZM114.547 5.29517H113.22V10.8777C113.22 11.2871 112.927 11.5919 112.47 11.5919H110.861C110.377 11.5919 110.111 11.2871 110.111 10.8777V5.29517H108.784V10.8139C108.784 11.8735 109.665 12.7676 110.963 12.7676H112.365C113.666 12.7676 114.547 11.8735 114.547 10.8139V5.29517ZM123.293 5.29517H121.991V8.77013L118.691 5.29517H117.607V12.7038H118.908V7.35053L121.991 10.5961V12.7038H123.293V5.29517ZM129.641 11.5425H128.584V6.45639H129.641V5.29517H126.225V6.45639H127.297V11.5425H126.225V12.7038H129.641V11.5425ZM137.917 5.29517H132.064V6.48252H134.31V12.7038H135.66V6.48252H137.917V5.29517ZM145.886 5.29517H144.6V7.21119C144.6 7.47827 144.559 7.58278 144.446 7.68438L143.055 8.88335L141.641 7.68438C141.499 7.56826 141.487 7.47827 141.487 7.21119V5.29517H140.212V7.24893C140.212 7.73374 140.351 8.14307 140.696 8.45079L142.406 9.94586V12.7038H143.707V9.94586L145.402 8.45079C145.785 8.10533 145.886 7.75986 145.886 7.24893V5.29517Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+      <button class="shut" type="button" aria-label="Close"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="m11 11 10 10M21 11 11 21"/></svg></button>
+      <div class="dock" id="dock">
+        <div class="heads">
+          <div id="headEmail"><h1>Sign up or sign in</h1><p>We’ll email you a 6-digit code. No password&nbsp;needed.</p></div>
+          <div id="headCode"><h1 tabindex="-1">Check your email</h1><p>Enter the 6-digit code we sent&nbsp;to<br><b id="to"></b></p></div>
+        </div>
+        <div class="sheet">
+          <form id="formEmail" novalidate>
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" value="priya@royalfamily.dance" required>
+            <button class="cta" type="submit">SEND CODE</button>
+            <p class="terms">By continuing, you agree to IDL’s<br><u>Terms &amp; Conditions</u> and <u>Privacy&nbsp;Policy</u>.</p>
+            <div class="pro"><h2>Start in Community, aim for pro</h2><p>Compete at IDL Community events, and one day your team could stand next to these pro&nbsp;teams.</p><img src="assets/pro.webp" width="335" height="46" alt="The six pro teams"></div>
+          </form>
+          <form id="formCode" novalidate>
+            <div class="boxes" id="boxes" role="group" aria-label="6-digit code"><span></span><span></span><span></span><span></span><span></span><span></span><i id="cursor"></i></div>
+            <div class="line"><p id="hint" role="status"></p><button id="again" type="button"></button></div>
+            <button class="cta" type="submit">VERIFY AND SIGN IN</button>
+            <button class="link" id="other" type="button">USE A DIFFERENT EMAIL</button>
+          </form>
+        </div>
+      </div>
+      <!-- A drawn iPhone keyboard, for the demo only. In the app the phone brings its own. -->
+      <div class="keys" id="keys"><button type="button" data-key="1">1<small>&nbsp;</small></button><button type="button" data-key="2">2<small>ABC</small></button><button type="button" data-key="3">3<small>DEF</small></button><button type="button" data-key="4">4<small>GHI</small></button><button type="button" data-key="5">5<small>JKL</small></button><button type="button" data-key="6">6<small>MNO</small></button><button type="button" data-key="7">7<small>PQRS</small></button><button type="button" data-key="8">8<small>TUV</small></button><button type="button" data-key="9">9<small>WXYZ</small></button><span></span><button type="button" data-key="0">0</button><button type="button" data-key="back" aria-label="Delete"><svg width="25" height="19" viewBox="0 0 25 19" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.2 1.5h13.3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.2a2 2 0 0 1-1.5-.7L1 9.5l5.7-7.3a2 2 0 0 1 1.5-.7ZM12 6.5l6 6m0-6-6 6"/></svg></button></div>
+    </section>
+  </div>
+  <div class="side"><p>The code is 471902</p><button class="replay" id="replay">Replay</button></div>
+</div>
+<script src="flag.js"></script>
+<script src="signin.js"></script>
+</body>
+</html>
