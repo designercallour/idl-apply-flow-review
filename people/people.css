@@ -1,0 +1,116 @@
+@font-face{font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
+@font-face{font-family:Haas;font-weight:500;src:url(assets/fonts/neuehaas-500.ttf)}
+@font-face{font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
+@font-face{font-family:Haas;font-weight:900;src:url(assets/fonts/neuehaas-900.ttf)}
+@font-face{font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
+@font-face{font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+img,svg{display:block;flex:none}
+img{object-fit:cover}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+b{font-weight:500}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid #c0e700;outline-offset:3px}
+[tabindex="-1"]{outline:0}
+html,body{height:100%;background:#020608}
+body{font:400 14px/20px Haas,Helvetica,Arial,sans-serif;color:#d5d7d9;-webkit-font-smoothing:antialiased}
+
+/* ── Demo chrome: only for the review link, not part of the app ── */
+.demo{min-height:100%;display:flex;align-items:center;justify-content:center;gap:24px}
+.replay{height:44px;padding:0 20px;border:1px solid #28353d;color:#d5d7d9;font:400 16px/20px Carbon,monospace}
+.replay:hover{border-color:#5a6a74;color:#fff}
+
+/* ── Screen ── */
+.device{position:relative;width:375px;height:812px;display:flex;flex-direction:column;background:#07141c;overflow:hidden;zoom:var(--zoom,1)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:3px 23px 0 35px;background:#061015;color:#fff;font:600 16px/21px -apple-system,"SF Pro Text",sans-serif}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+.cta{background:#c0e700;color:#0c0f13}
+.cta:active{background:#aecf0c}
+.ghost{border:1px solid #fff;color:#fff}
+.ghost:active{background:rgba(255,255,255,.1)}
+.browser{height:74px;display:flex;gap:10px;padding:13px 20px;color:#fff;font:500 17px/20px -apple-system,"SF Pro Text",sans-serif}
+.browser span{width:48px;height:48px;border-radius:24px;background:#111618;border:1px solid #272d30;display:grid;place-items:center}
+.browser .url{flex:1;width:auto;display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+
+/* ── Both screens ── */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+#before{background:#061015}
+.scroll{position:relative;flex:1;min-height:0;overflow:hidden auto;padding:24px 20px;overscroll-behavior:contain}
+.bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#061015;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar h1{font:700 20px/20px Carbon,monospace;letter-spacing:-.02em;color:#fff}
+.back{position:relative;width:24px;height:24px}
+.back::after{content:"";position:absolute;inset:-10px}
+.event{display:flex;gap:12px;height:109px;margin:0 -20px;padding:16px 20px;border-bottom:1px solid #28353d}
+.event h2{display:flex;align-items:center;gap:8px;font:900 18px/20px Haas,sans-serif;text-transform:uppercase}
+.event p{display:flex;align-items:center;gap:8px;margin-top:6px;color:#fff}
+.event h2+p{margin-top:10px}
+.tabs{display:flex;gap:5px;margin-top:16px;border-bottom:1px solid #232a35;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em;text-align:center;color:#90999f}
+.tabs>span{flex:1;height:36px;margin-bottom:-1px;padding-top:12px}
+.tabs .on{color:#c0e700;border-bottom:1px solid #c0e700;background:linear-gradient(rgba(192,231,0,0),rgba(192,231,0,.1))}
+.legal{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;line-height:18px;background:radial-gradient(#213314,#121c14)}
+.search{display:flex;align-items:center;gap:10px;height:44px;margin:20px 0;padding:0 11px;background:#121d22;border:1px solid #232a35;font:400 16px/18px Carbon,monospace;letter-spacing:-.01em;color:#585959}
+h1:focus{outline:0}
+h2{font:700 16px/18px Haas,sans-serif;color:#fff}
+ul{list-style:none}
+.source{display:flex;gap:12px;height:40px;align-items:center;line-height:20px;color:#90999f}
+.source b{display:block;font-weight:500;line-height:18px;color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between;height:18px;margin:20px 0 12px}
+.head.tall{height:34px;margin-bottom:8px}
+.head>span{padding-top:2px;font:700 14px/16px Carbon,monospace;color:#90999f}
+.all{height:34px;margin-right:0;padding:2px 8px 0;font:700 14px/20px Carbon,monospace;text-decoration:underline;text-underline-offset:3px;color:#c0e700}
+footer{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:13px;height:65px;padding:10px 20px;border-top:1px solid rgba(140,184,26,.25);background:#07141c}
+footer button{height:44px;overflow:hidden;padding-top:2px;font:700 16px/16px Carbon,monospace;letter-spacing:-.02em;white-space:nowrap}
+.legal{position:relative;color:#d5d7d9}
+.legal,#add{overflow:hidden}
+#before .legal{box-shadow:0 -6px 20px rgba(0,0,0,.65)}
+
+/* ── One person ── the same row in both screens: a box to tick in the first, a chevron in the second ── */
+.row{position:relative;display:block;margin-bottom:10px;background:#121d22}
+li:last-child .row{margin:0}
+.body{position:relative;display:block;height:62px;padding:10px 0 0 60px}
+.face{position:absolute;left:12px;top:10px;width:36px;height:42px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.face img{width:100%;height:100%;clip-path:polygon(8.3% 0,77.8% 0,100% 19%,100% 92.9%,91.7% 100%,22.2% 100%,0 81%,0 7.1%)}
+.body b{display:block;font-weight:500;font-size:15px;line-height:21px;color:#fff}
+.meta{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:13px;line-height:18px;color:#90999f}
+.meta i,.band i{width:2px;height:2px;background:#90999f}
+.meta em{font-style:normal;color:#5ca1cc}
+.band{display:flex;align-items:center;gap:4px;height:24px;padding-left:14px;background:#232a35;font:700 12px/14px Carbon,monospace;letter-spacing:.02em;color:#f4a94c}
+.more{position:absolute;right:10px;top:21px}
+label.row{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+label.row:active{transform:scale(.985)}
+input{position:absolute;right:10px;top:21px;width:20px;height:20px;margin:0;appearance:none;-webkit-appearance:none;border:1px solid #b7b9ba;border-radius:3px;cursor:pointer}
+label.row:has(input:focus-visible){outline:2px solid #c0e700;outline-offset:2px}
+input:focus{outline:0}
+/* the tick: volt fills the box from its middle, then the line is drawn */
+.box,.tick{position:absolute;right:10px;top:21px;width:20px;height:20px;pointer-events:none}
+.box{border-radius:3px;background:#c0e700;transform:scale(0);opacity:0}
+.tick path{fill:none;stroke:#232a35;stroke-width:1.7;stroke-dasharray:19;stroke-dashoffset:19}
+.box,.tick path{transition:transform calc(.26s/var(--speed,1)) cubic-bezier(.22,1,.36,1),opacity calc(.12s/var(--speed,1)),stroke-dashoffset calc(.22s/var(--speed,1)) ease-out;transition-delay:calc(var(--wait,0s)/var(--speed,1))}
+:checked~.box{transform:none;opacity:1}
+:checked~.tick path{stroke-dashoffset:0;transition-delay:calc((var(--wait,0s) + .08s)/var(--speed,1))}
+#add{transition:opacity calc(.3s/var(--speed,1))}
+#add[aria-disabled=true]{opacity:.4;cursor:default}
+.seg{display:inline-grid;white-space:pre}
+.seg>*{grid-area:1/1}
+
+/* ── The lineup ── */
+#after{visibility:hidden}
+#lineup{padding-top:0}
+.need,.filter{display:flex;align-items:center;height:44px}
+.need{gap:8px;margin:24px 0 20px;padding:0 12px;background:rgba(244,169,76,.08);border:1px solid rgba(244,169,76,.12);line-height:18px;color:#f4a94c}
+.filter{justify-content:space-between;padding:0 11px;background:#121d22;border:1px solid #232a35;font:400 16px/18px Carbon,monospace;letter-spacing:-.01em;color:#fff}
+.fresh{position:relative;z-index:1}
+.fresh .row{will-change:transform}
+.fresh :is(.box,.tick){transition:none;transform:none;opacity:0}
+.fresh .tick path{stroke-dashoffset:0}
+.toast{position:absolute;left:12px;right:12px;top:8px;z-index:2;height:40px;display:flex;align-items:center;gap:8px;padding:0 11px;background:#202630;border:1px solid #9ab900;font:700 14px/14px Carbon,monospace;letter-spacing:-.02em;color:#fff;visibility:hidden}
+.toast span{padding-top:2px}
+
+/* ── A real phone: the screen fills it, the drawn status and browser bars go ── */
+@media (max-width:500px){
+  .demo{height:100dvh;min-height:0;flex-direction:column;gap:0}
+  .device{width:100%;height:auto;flex:1;min-height:0;zoom:1}
+  .status,.browser{display:none}
+  .replay{width:100%;height:calc(40px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:1px solid #15222a}
+}
