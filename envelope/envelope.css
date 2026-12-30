@@ -1,9 +1,9 @@
-@font-face{font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
-@font-face{font-family:Haas;font-weight:500;src:url(assets/fonts/neuehaas-500.ttf)}
-@font-face{font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
-@font-face{font-family:Haas;font-weight:900;src:url(assets/fonts/neuehaas-900.ttf)}
-@font-face{font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
-@font-face{font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
+@font-face{font-display:swap;font-family:Haas;font-weight:400;src:url(assets/fonts/neuehaas-400.woff2)}
+@font-face{font-display:swap;font-family:Haas;font-weight:500;src:url(assets/fonts/neuehaas-500.ttf)}
+@font-face{font-display:swap;font-family:Haas;font-weight:700;src:url(assets/fonts/neuehaas-700.ttf)}
+@font-face{font-display:swap;font-family:Haas;font-weight:900;src:url(assets/fonts/neuehaas-900.ttf)}
+@font-face{font-display:swap;font-family:Carbon;font-weight:400;src:url(assets/fonts/carbonplus-400.otf)}
+@font-face{font-display:swap;font-family:Carbon;font-weight:700;src:url(assets/fonts/carbonplus-700.otf)}
 
 *{box-sizing:border-box;margin:0;padding:0}
 img,svg{display:block;flex:none}
