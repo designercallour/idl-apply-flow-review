@@ -20,7 +20,8 @@ const ICON = {
   more: '<svg class="more" width="20" height="20" viewBox="0 0 20 20" fill="#d5d7d9" aria-hidden="true"><path d="m7.16 13.82 3.82-3.82-3.82-3.83L8.34 5l5 5-5 5-1.18-1.18Z"/></svg>',
   tick: '<span class="box"></span><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.2 10.1 4 4L16 5.6"/></svg>',
 };
-const body = ([key, name, dancer], tag, end) => `<span class="body"><span class="face"><img src="assets/${NO_PHOTO.includes(key) ? 'plate' : key}.webp" alt=""></span><b>${name}</b><span class="meta">${dancer ? 'Dancer' : 'Non-Dancer'}${tag ? `<i></i><em>${tag}</em>` : ''}</span>${end}</span>`;
+const photo = key => `assets/${NO_PHOTO.includes(key) ? 'plate' : key}.webp`;
+const body = ([key, name, dancer], tag, end) => `<span class="body"><span class="face"><img src="${photo(key)}" alt=""></span><b>${name}</b><span class="meta">${dancer ? 'Dancer' : 'Non-Dancer'}${tag ? `<i></i><em>${tag}</em>` : ''}</span>${end}</span>`;
 const band = ([, , , ...missing]) => missing.length ? `<span class="band">${missing.map(m => ICON[m] + m).join('<i></i>')}</span>` : '';
 const pickRow = p => `<li><label class="row" data-key="${p[0]}">${body(p, '', `<input type="checkbox">${ICON.tick}`)}${band(p)}</label></li>`;
 const lineupRow = (p, fresh) => `<li class="move${fresh ? ' fresh' : ''}" data-key="${p[0]}"><div class="row">${body(p, fresh ? 'Joined today' : '', ICON.more + (fresh ? ICON.tick : ''))}${band(p)}</div></li>`;
@@ -137,6 +138,7 @@ function reset() {
 
 $('pickDancers').innerHTML = PAST.filter(p => p[2]).map(pickRow).join(''); $('pickOthers').innerHTML = PAST.filter(p => !p[2]).map(pickRow).join('');
 const BOX = Object.fromEntries(PAST.map(([key]) => [key, document.querySelector(`[data-key=${key}] input`)]));
+for (const [key] of LINEUP) new Image().src = photo(key);                   // fetched ahead, so the lineup comes in with its photos
 before.addEventListener('change', e => { e.target.closest('.row').style.removeProperty('--wait'); count(); });
 $('all').addEventListener('click', () => {      // every dancer, one after the other; again takes them all off
   const them = PAST.filter(p => p[2]).map(p => BOX[p[0]]), on = them.some(b => !b.checked);
